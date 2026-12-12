@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeetFlow Spec Answers</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7fb;--card:#fff;--ink:#1a2033;--muted:#657087;--line:#dfe5ef;--accent:#2457d6;--soft:#edf2ff;--code:#f3f5f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:980px;margin:auto;padding:32px 16px 64px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:.88rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-size:.75rem;font-weight:800}h1{font-size:clamp(1.75rem,4vw,2.45rem);line-height:1.12;margin:.35rem 0 .5rem}h2{margin:0 0 8px;font-size:1.25rem}.lead{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 16px}
+.qhead{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}.num{flex:0 0 36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-weight:800}
+.field{margin-top:12px}.fieldbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.label{font-weight:700}.label span{font-weight:500;color:var(--muted);font-size:.82rem;margin-left:6px}
+button.copy{font:inherit;font-size:.85rem;font-weight:700;border:0;border-radius:9px;padding:7px 14px;background:var(--accent);color:#fff;cursor:pointer}button.copy.done{background:#127a4a}
+pre.paste{margin:0;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-word;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.toc a{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:.9rem}.toc b{color:var(--accent);margin-right:6px}
+.callout{border-radius:12px;padding:12px 14px;background:var(--soft);color:#263d73}footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:24px}
+@media(max-width:640px){.card{padding:15px}.fieldbar{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="Builder.html">Builder</a><a href="Answers.html"><strong>MeetFlow answers</strong></a><a href="Guidelines.html">Answer guide</a></nav>
+<header><div class="eyebrow">MeetFlow · Ready-to-paste answers</div><h1>Spec Builder Answers: MeetFlow</h1>
+<p class="lead">Paste each block into the matching MeetFlow field in <a href="Builder.html">Builder.html</a>, then preview or download the final specification.</p></header>
+<section class="card"><h2>How to use</h2><ol><li>Open the builder and confirm that all MeetFlow fields are populated.</li><li>Use the copy buttons below to replace or compare individual answers.</li><li>Generate <code>specs.md</code>, then review the AI output before external notifications or assignments are enabled.</li></ol><div class="callout">Example workflow: <strong>Rahul → login page → Monday</strong>; <strong>Priya → API integration → Wednesday</strong>; testing work without a confirmed owner remains <strong>To be confirmed</strong>.</div>
+<div class="toc" style="margin-top:12px">
+<a href="#q1"><b>1</b>Overview</a><a href="#q2"><b>2</b>Problem</a><a href="#q3"><b>3</b>Users</a><a href="#q4"><b>4</b>Features</a><a href="#q5"><b>5</b>Inputs</a><a href="#q6"><b>6</b>Logic</a><a href="#q7"><b>7</b>Outputs</a><a href="#q8"><b>8</b>Errors</a><a href="#q9"><b>9</b>Safety</a><a href="#q10"><b>10</b>Acceptance</a>
+</div></section>
+
+<section class="card" id="q1"><div class="qhead"><div class="num">1</div><h2>Project name and overview</h2></div>
+<div class="field"><div class="fieldbar"><div class="label">Project name</div><button class="copy" data-target="b1">Copy</button></div><pre class="paste" id="b1">MeetFlow</pre></div>
+<div class="field"><div class="fieldbar"><div class="label">Short overview</div><button class="copy" data-target="b2">Copy</button></div><pre class="paste" id="b2">MeetFlow is an AI-powered meeting-to-execution platform that converts uploaded meeting audio or pasted transcripts into concise summaries, key decisions, extracted action items, suggested owners, priorities, deadlines, structured tasks, notifications, and an execution dashboard for tracking completion.</pre></div></section>
+
+<section class="card" id="q2"><div class="qhead"><div class="num">2</div><h2>Problem statement</h2></div>
+<div class="field"><div class="fieldbar"><div class="label">Problem</div><button class="copy" data-target="b3">Copy</button></div><pre class="paste" id="b3">Organizations hold frequent meetings, but teams still manually prepare minutes, identify decisions, extract tasks, assign responsibilities, set deadlines, send notifications, and follow up on completion. This work is slow and inconsistent. Important tasks can be missed, ownership can remain unclear, and employees lose time to administrative work instead of execution. MeetFlow should turn meeting conversations into organized, assigned, and trackable workflows so decisions do not stop at documentation.</pre></div></section>
+
+<section class="card" id="q3"><div class="qhead"><div class="num">3</div><h2>Target users and user tasks</h2></div>
+<div class="field"><div class="fieldbar"><div class="label">Users and tasks</div><button class="copy" data-target="b4">Copy</button></div><pre class="paste" id="b4">**Team members**
+- Upload meeting audio or paste transcripts.
+- Review generated summaries and decisions.
+- Review, edit, accept, or reject extracted tasks.
+- Confirm owners and deadlines that are uncertain.
+- Receive task assignments and reminders.
+- Update task status and complete work.
+
+**Team leads and managers**
+- View all meeting-generated work and filter pending, ongoing, completed, or overdue tasks.
+- Resolve unclear assignments and deadlines.
+- Review team progress and meeting outcomes.
+- Monitor whether decisions lead to completed execution.</pre></div></section>
+
+<section class="card" id="q4"><div class="qhead"><div class="num">4</div><h2>Core features</h2></div>
+<div class="field"><div class="fieldbar"><div class="label">Core features</div><button class="copy" data-target="b5">Copy</button></div><pre class="paste" id="b5">- Meeting summarizer that creates concise minutes and key decisions.
+- Action item extraction that identifies commitments and responsibilities.
+- Owner and deadline detection with visible uncertainty states.
+- Smart assignment suggestions based on roles and availability.
+- Structured task generation with priorities and deadlines.
+- Assignment, deadline, and follow-up notifications.
+- Execution tracking across pending, ongoing, completed, and overdue states.
+- Progress analytics for task completion, team workload, and meeting outcomes.
+- User review and editing before consequential actions.</pre></div></section>
+
+<section class="card" id="q5"><div class="qhead"><div class="num">5</div><h2>Inputs and data sources</h2></div>
+<div class="field"><div class="fieldbar"><div class="label">Inputs and data sources</div><button class="copy" data-target="b6">Copy</button></div><pre class="paste" id="b6">Required inputs:
+- Meeting audio upload or meeting transcript text.
+- Meeting title, date, project or context, and optional participants.
+
+Supporting data:
+- Team member profiles, names, roles, skills, availability, and notification preferences.
+- Existing projects and tasks for deduplication and assignment context.
+- Task status and completion updates.
+
+The demo should include representative audio metadata and a transcript where "Rahul will complete the login page by Monday" and "Priya needs to fix the API integration by Wednesday" can be extracted.</pre></div></section>
+
+<section class="card" id="q6"><div class="qhead"><div class="num">6</div><h2>Processing rules and business logic</h2></div>
+<div class="field"><div class="fieldbar"><div class="label">Processing logic</div><button class="copy" data-target="b7">Copy</button></div><pre class="paste" id="b7">1. Analyze the transcript and preserve source context for each extracted fact.
+2. Generate a concise summary and a separate list of explicit decisions.
+3. Extract action items with a task description, suggested owner, priority, and deadline.
+4. Resolve explicit dates where possible from the meeting date. Relative dates such as Monday, Wednesday, or Friday must be clearly resolved or marked as uncertain.
+5. Do not invent an owner or deadline. Use "To be confirmed" and a low-confidence indicator when evidence is missing.
+6. Suggest an owner by role and availability, but require review for assignment.
+7. Deduplicate similar tasks and allow manual merge or edit.
+8. Create tasks only after the user confirms the review.
+9. Recalculate overdue status from current task state and deadline.</pre></div></section>
+
+<section class="card" id="q7"><div class="qhead"><div class="num">7</div><h2>Expected outputs and user experience</h2></div>
+<div class="field"><div class="fieldbar"><div class="label">Expected outputs and UX</div><button class="copy" data-target="b8">Copy</button></div><pre class="paste" id="b8">The primary workflow is: meeting input → AI analysis → review extracted summary, decisions, and tasks → confirm assignments and deadlines → send/create tasks → track progress.
+
+Show:
+- Meeting summary and key decisions.
+- Extracted task cards or a table.
+- Owner, deadline, priority, confidence, and source excerpt fields.
+- Loading, empty, partial-success, and error states.
+- Pending, ongoing, completed, and overdue task views.
+- Deadline reminders and assignment notifications.
+- Team progress and meeting outcome charts.
+
+Example result:
+1. Complete login page — Rahul — Monday.
+2. Fix API integration — Priya — Wednesday.
+3. Complete testing — owner to be confirmed — Friday.</pre></div></section>
+
+<section class="card" id="q8"><div class="qhead"><div class="num">8</div><h2>Error handling and edge cases</h2></div>
+<div class="field"><div class="fieldbar"><div class="label">Error handling</div><button class="copy" data-target="b9">Copy</button></div><pre class="paste" id="b9">Handle unsupported or corrupted audio, empty transcripts, transcription failure, incomplete participant names, ambiguous deadlines, duplicate tasks, unavailable team members, notification delivery failure, and AI/API outage.
+
+Do not silently pass a best guess to assignment or deadline fields. Preserve source text, show partial results, support manual editing and retry, and identify exactly what needs confirmation. External notification failures must be reported and must not be described as delivered.</pre></div></section>
+
+<section class="card" id="q9"><div class="qhead"><div class="num">9</div><h2>Safety, privacy, constraints, and integrations</h2></div>
+<div class="field"><div class="fieldbar"><div class="label">Safety and constraints</div><button class="copy" data-target="b10">Copy</button></div><pre class="paste" id="b10">Meeting recordings and transcripts are sensitive. Use role-based access, encryption where applicable, secure secret configuration, audit logs, and retention controls. Never hardcode credentials. Keep AI and notification integrations configurable.
+
+Require user confirmation before:
+- Automatically sending assignments or reminders.
+- Applying owner/deadline suggestions.
+- Publishing or sharing meeting-derived decisions.
+
+The app must provide a demo mode with synthetic data and in-app notification previews when email or external notification credentials are unavailable.</pre></div></section>
+
+<section class="card" id="q10"><div class="qhead"><div class="num">10</div><h2>Acceptance criteria and test examples</h2></div>
+<div class="field"><div class="fieldbar"><div class="label">Acceptance criteria</div><button class="copy" data-target="b11">Copy</button></div><pre class="paste" id="b11">AC1: A user can upload supported audio or paste a transcript and receive a loading state and a processing result.
+
+AC2: Given "Rahul will complete the login page by Monday", the app extracts "Complete login page", suggests Rahul, and displays Monday as the deadline.
+
+AC3: Given "Priya needs to fix the API integration by Wednesday", the app extracts "Fix API integration", suggests Priya, and displays Wednesday as the deadline.
+
+AC4: Given "We should complete the testing before Friday" without an owner, the app creates "Complete testing", assigns no owner, and displays "To be confirmed".
+
+AC5: AI output is editable; ambiguous assignments are not applied externally until confirmed.
+
+AC6: Confirmed tasks appear in the execution dashboard and can be marked pending, ongoing, completed, or overdue.
+
+AC7: Assignment and reminder notifications show success only after confirmed delivery; failures remain visible and retryable.
+
+AC8: Missing/invalid input produces an actionable error and no fabricated output.</pre></div></section>
+
+<footer>MeetFlow spec answers · Copy each block into Builder.html</footer>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{const text=document.getElementById(button.dataset.target).textContent;try{await navigator.clipboard.writeText(text);button.textContent='Copied';button.classList.add('done');setTimeout(()=>{button.textContent='Copy';button.classList.remove('done')},1400)}catch{const range=document.createRange();range.selectNodeContents(document.getElementById(button.dataset.target));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);button.textContent='Selected'}}));
+</script>
+</body>
+</html>

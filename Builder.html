@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeetFlow Specification Builder</title>
+<style>
+:root{color-scheme:light;--ink:#172033;--muted:#647087;--line:#dde4ef;--bg:#f4f7fb;--accent:#2457d6;--soft:#edf2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.shell{max-width:920px;margin:auto;padding:28px 18px 48px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:.88rem}
+header{margin-bottom:22px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-size:.76rem;font-weight:800}h1{margin:.35rem 0 .45rem;font-size:clamp(1.8rem,4vw,2.55rem);line-height:1.12}.intro{color:var(--muted);max-width:760px}
+.notice{margin-top:16px;padding:13px 15px;border:1px solid #cbd8f9;background:var(--soft);border-radius:12px;color:#263d73;font-size:.92rem}
+form{display:grid;gap:14px}.question,.preview{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 2px 8px #17203308}
+.qhead{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}.number{flex:0 0 32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-weight:800}
+h2{font-size:1.08rem;margin:3px 0 2px}.hint{color:var(--muted);font-size:.9rem;margin:0}label{display:block;font-size:.9rem;font-weight:700;margin:10px 0 6px}
+input,textarea{width:100%;font:inherit;color:var(--ink);border:1px solid #c9d1dd;border-radius:9px;padding:11px 12px;background:#fff}textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid #2457d625;border-color:var(--accent)}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:750;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:#e8edf5;color:var(--ink)}
+.status{color:var(--muted);font-size:.9rem}footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
+@media(max-width:600px){.shell{padding:20px 12px 36px}.question,.preview{padding:14px}}
+@media print{body{background:#fff}.shell{max-width:none}nav,.actions,.notice{display:none}.question{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav><a href="Builder.html"><strong>Builder</strong></a><a href="Answers.html">MeetFlow answers</a><a href="Guidelines.html">Answer guide</a></nav>
+<header><div class="eyebrow">MeetFlow · Project planning worksheet</div><h1>Application Specification Builder</h1>
+<p class="intro">MeetFlow-ready fields for generating an implementation specification for an AI-powered meeting-to-execution system.</p>
+<div class="notice"><strong>Tip:</strong> Confirm uncertain task owners and deadlines before automatic assignment or notification.</div></header>
+<form id="specForm">
+<section class="question"><div class="qhead"><div class="number">1</div><div><h2>Project name and overview</h2><p class="hint">What are you building, and what is its main purpose?</p></div></div>
+<label for="projectName">Project name</label><input id="projectName" value="MeetFlow" required>
+<label for="overview">Short overview</label><textarea id="overview" required>MeetFlow is an AI-powered meeting-to-execution platform that converts uploaded audio or meeting transcripts into summaries, decisions, action items, assigned tasks, deadlines, reminders, and tracked execution progress.</textarea></section>
+<section class="question"><div class="qhead"><div class="number">2</div><div><h2>Problem statement</h2><p class="hint">What problem does the application solve, and why does it matter?</p></div></div><textarea id="problem" required>Organizations hold frequent meetings, but responsibilities for meeting minutes, decisions, action items, owners, deadlines, notifications, and follow-ups are often handled manually. Tasks become unclear or missed, employees spend time on administration, and leaders cannot easily verify whether decisions resulted in completed work.</textarea></section>
+<section class="question"><div class="qhead"><div class="number">3</div><div><h2>Target users and user tasks</h2><p class="hint">Who will use it, and what should they be able to do?</p></div></div><textarea id="users" required>Team members upload audio or paste transcripts, review AI summaries and extracted action items, confirm owners and deadlines, receive assignments and reminders, update task progress, and view overdue work. Team leads and managers view project and team analytics, resolve unclear assignments, and monitor meeting outcomes.</textarea></section>
+<section class="question"><div class="qhead"><div class="number">4</div><div><h2>Core features</h2><p class="hint">List essential features. Prioritize must-haves over nice-to-haves.</p></div></div><textarea id="features" required>- Upload meeting audio or accept pasted transcripts
+- Generate concise meeting summaries and key decisions
+- Extract action items, owners, priorities, and deadlines
+- Suggest tasks and responsible team members
+- Flag missing owners and unclear timelines for confirmation
+- Create structured tasks and send notifications/reminders
+- Provide pending, ongoing, completed, and overdue task views
+- Show team progress and meeting outcome analytics</textarea></section>
+<section class="question"><div class="qhead"><div class="number">5</div><div><h2>Inputs and data sources</h2><p class="hint">What information enters the system?</p></div></div><textarea id="inputs" required>Meeting audio files, meeting transcripts, team member profiles, roles, availability, project context, existing tasks, task status updates, and notification preferences. Supported demo audio formats should be clearly listed; transcript text must support pasted plain text.</textarea></section>
+<section class="question"><div class="qhead"><div class="number">6</div><div><h2>Processing rules and business logic</h2><p class="hint">How should the application transform inputs into useful results?</p></div></div><textarea id="logic" required>Analyze meeting content to identify discussion points, decisions, commitments, action items, owners, and relative or explicit dates. Convert each action into a structured task with description, suggested owner, priority, deadline, and confidence. Never silently invent owners or deadlines. Mark uncertain values as "To be confirmed" and require human review. Assignment must consider role fit and availability. Calculate overdue and completion status from deadlines and task state.</textarea></section>
+<section class="question"><div class="qhead"><div class="number">7</div><div><h2>Expected outputs and user experience</h2><p class="hint">What should users see or receive?</p></div></div><textarea id="outputs" required>Provide meeting upload/paste, AI processing, summary, decisions, extracted task review, notification, task dashboard, team progress, and analytics views. Show task tables with owner and deadline filters, loading and empty states, clear confidence indicators, and overdue highlighting. Send assignment and reminder notifications only after confirmation where required.</textarea></section>
+<section class="question"><div class="qhead"><div class="number">8</div><div><h2>Error handling and edge cases</h2><p class="hint">What should happen when something goes wrong or data is incomplete?</p></div></div><textarea id="errors" required>Handle unreadable or unsupported audio, empty transcripts, transcription failures, incomplete names, ambiguous dates, duplicate tasks, missing team members, notification failures, and AI/API outages. Preserve source excerpts, avoid fabricated details, allow manual editing, provide retry paths, and return actionable errors.</textarea></section>
+<section class="question"><div class="qhead"><div class="number">9</div><div><h2>Safety, privacy, constraints, and integrations</h2><p class="hint">What must be protected, avoided, or supported?</p></div></div><textarea id="constraints" required>Treat meeting recordings and transcripts as potentially sensitive. Use consent and authorization, role-based access, encryption where applicable, secret-free configuration, and audit logs. Do not send notifications or external assignments automatically until users confirm consequential actions. Support configurable email or notification integrations and an in-app demo fallback when external credentials are unavailable.</textarea></section>
+<section class="question"><div class="qhead"><div class="number">10</div><div><h2>Acceptance criteria and test examples</h2><p class="hint">How will you know the application is working correctly?</p></div></div><textarea id="acceptance" required>Example: from "Rahul will complete the login page by Monday" MeetFlow creates "Complete login page", suggests Rahul, and assigns Monday after date resolution. "Priya needs to fix the API integration by Wednesday" creates a Priya-owned task due Wednesday. Testing work without an owner remains "To be confirmed". The system displays the summary and decisions, supports task editing, sends confirmed notifications, and moves overdue tasks into the overdue view.</textarea></section>
+<div class="actions"><button class="primary" type="submit">Generate and download specs.md</button><button class="secondary" type="button" id="previewBtn">Preview Markdown</button><button class="secondary" type="reset">Clear form</button><span class="status" id="status" role="status"></span></div>
+</form>
+<section id="previewSection" class="preview" hidden style="margin-top:18px"><h2>Markdown preview</h2><textarea id="preview" readonly style="min-height:320px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem"></textarea><div class="actions" style="margin-top:10px"><button class="secondary" type="button" id="copyBtn">Copy Markdown</button></div></section>
+<footer>MeetFlow specification kit · Answers stay in this browser</footer>
+</div>
+<script>
+(()=>{
+const ids=['projectName','overview','problem','users','features','inputs','logic','outputs','errors','constraints','acceptance'];
+const sections=[
+['Project name and overview',[['Project name','projectName'],['Overview','overview']]],
+['Problem statement',[['Problem','problem']]],
+['Target users and user tasks',[['Users and tasks','users']]],
+['Core features',[['Core features','features']]],
+['Inputs and data sources',[['Inputs and data sources','inputs']]],
+['Processing rules and business logic',[['Processing logic','logic']]],
+['Expected outputs and user experience',[['Expected outputs and UX','outputs']]],
+['Error handling and edge cases',[['Error handling and edge cases','errors']]],
+['Safety, privacy, constraints, and integrations',[['Safety, privacy, constraints, integrations','constraints']]],
+['Acceptance criteria and test examples',[['Acceptance criteria and test examples','acceptance']]]
+];
+const val=id=>document.getElementById(id).value.trim();
+const safe=s=>s||'_Not specified yet._';
+function markdown(){
+let md='# '+safe(val('projectName'))+'\n\n';
+md+='> Application specification generated by the MeetFlow Specification Builder. Treat this document as the source of truth for planning and implementation.\n\n';
+md+='## Instructions for the implementation team or AI coding assistant\n\n';
+md+='Build a working, end-to-end MeetFlow application with a usable frontend and backend. Implement meeting input, AI analysis, structured task extraction, owner/deadline review, notifications, and an execution dashboard. Do not stop at mockups or pseudocode. Use synthetic demo data and a graceful fallback if AI or notification credentials are unavailable. Never hardcode secrets. Require confirmation for consequential external actions. Preserve source context and clearly mark uncertain owners or dates. Include validation, privacy controls, README setup, `.env.example`, tests, and a definition of done.\n\n';
+sections.forEach((s,i)=>{md+='## '+(i+1)+'. '+s[0]+'\n\n';s[1].forEach(([label,id])=>{md+='### '+label+'\n\n'+safe(val(id))+'\n\n';});});
+md+='## Implementation deliverables\n\n- A responsive meeting input and analysis workflow.\n- Transcript/audio processing with generated summary and decisions.\n- Extracted task review with owner, deadline, priority, and confidence fields.\n- Task assignment, status, reminder, and overdue workflows.\n- Execution dashboard and progress analytics.\n- Clear demo/fallback behavior and no fabricated external action results.\n- Tests for extraction, assignment review, deadlines, notifications, and task status.\n- README, environment example, and documented setup/run commands.\n\n## Definition of done\n\nThe application starts from the README, a meeting can be analyzed into reviewable tasks, uncertain assignments are not auto-confirmed, confirmed tasks appear in the dashboard, overdue work is identifiable, notifications work through a configured integration or report configuration failure clearly, and acceptance examples pass.';
+return md;
+}
+function download(){const blob=new Blob([markdown()],{type:'text/markdown;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='specs.md';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('status').textContent='Downloaded specs.md';}
+document.getElementById('specForm').addEventListener('submit',e=>{e.preventDefault();if(e.currentTarget.reportValidity())download();});
+document.getElementById('previewBtn').addEventListener('click',()=>{document.getElementById('preview').value=markdown();document.getElementById('previewSection').hidden=false;document.getElementById('previewSection').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('status').textContent='Preview ready';});
+document.getElementById('copyBtn').addEventListener('click',async()=>{const t=document.getElementById('preview').value;try{await navigator.clipboard.writeText(t);document.getElementById('status').textContent='Markdown copied';}catch{const p=document.getElementById('preview');p.focus();p.select();document.getElementById('status').textContent='Preview selected; press Ctrl+C';}});
+document.getElementById('specForm').addEventListener('reset',()=>{document.getElementById('previewSection').hidden=true;document.getElementById('status').textContent='';});
+})();
+</script>
+</body>
+</html>
